@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\PaymentDocumentController;
 use App\Http\Controllers\Public;
 use App\Http\Controllers\Tenant;
 use Illuminate\Support\Facades\Route;
@@ -82,6 +83,18 @@ Route::prefix('admin')
             Route::post('{booking}/konversi', 'convert')->name('konversi.store');
         });
 
+        // Tagihan dan pembayaran
+        Route::get('tagihan', [Admin\InvoiceController::class, 'index'])->name('tagihan.index');
+        Route::post('tagihan/buat', [Admin\InvoiceController::class, 'generate'])->name('tagihan.buat');
+        Route::get('tagihan/{invoice}', [Admin\InvoiceController::class, 'show'])->name('tagihan.show');
+        Route::post('tagihan/{invoice}/tunai', [Admin\PaymentController::class, 'storeCash'])->name('tagihan.tunai');
+        Route::post('tagihan/{invoice}/komponen', [Admin\InvoiceItemController::class, 'store'])->name('tagihan.komponen.store');
+        Route::scopeBindings()->group(function () {
+            Route::delete('tagihan/{invoice}/komponen/{item}', [Admin\InvoiceItemController::class, 'destroy'])->name('tagihan.komponen.destroy');
+            Route::post('tagihan/{invoice}/pembayaran/{payment}/terima', [Admin\PaymentController::class, 'verify'])->name('tagihan.pembayaran.terima');
+            Route::post('tagihan/{invoice}/pembayaran/{payment}/tolak', [Admin\PaymentController::class, 'reject'])->name('tagihan.pembayaran.tolak');
+        });
+
         // Pengaturan profil kost
         Route::get('pengaturan', [Admin\SettingsController::class, 'edit'])->name('pengaturan.edit');
         Route::put('pengaturan', [Admin\SettingsController::class, 'update'])->name('pengaturan.update');
@@ -97,4 +110,18 @@ Route::prefix('penyewa')
     ->middleware(['auth', 'role:penyewa'])
     ->group(function () {
         Route::get('/', Tenant\HomeController::class)->name('beranda');
+
+        Route::get('tagihan', [Tenant\InvoiceController::class, 'index'])->name('tagihan.index');
+        Route::get('tagihan/{invoice}', [Tenant\InvoiceController::class, 'show'])->name('tagihan.show');
+        Route::post('tagihan/{invoice}/bayar', [Tenant\InvoiceController::class, 'pay'])->name('tagihan.bayar');
     });
+
+/*
+|--------------------------------------------------------------------------
+| Dokumen pembayaran (admin dan penyewa; hak akses diatur Policy)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::get('dokumen/bukti-bayar/{payment}', [PaymentDocumentController::class, 'proof'])->name('dokumen.bukti');
+    Route::get('dokumen/kuitansi/{invoice}', [PaymentDocumentController::class, 'receipt'])->name('dokumen.kuitansi');
+});

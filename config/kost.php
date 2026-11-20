@@ -26,6 +26,12 @@ return [
         'bank_nama' => 'Bank Contoh',
         'bank_nomor' => '0000000000',
         'bank_atas_nama' => 'Pemilik Kost',
+        'tagihan_hari_sebelum' => '7',
+        'denda_aktif' => '1',
+        'denda_tipe' => 'harian',
+        'denda_nominal' => '10000',
+        'denda_toleransi' => '3',
+        'denda_maks' => '100000',
         'data_contoh' => '1',
     ],
 ];

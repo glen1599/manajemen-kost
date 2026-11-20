@@ -32,8 +32,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('booking', fn (Request $request) => Limit::perHour(5)->by($request->ip()));
         RateLimiter::for('booking-check', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
-        // Tangkap query N+1 saat pengembangan.
+        // Saat pengembangan: tangkap query N+1 dan kolom yang diam-diam tidak tersimpan.
         Model::preventLazyLoading(! $this->app->isProduction());
+        Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
 
         Blade::directive('rupiah', fn (string $expression) => '<?php echo e(\\'.Rupiah::class."::format({$expression})); ?>");
     }
