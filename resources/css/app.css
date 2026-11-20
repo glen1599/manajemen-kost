@@ -85,6 +85,13 @@
         @apply block h-11 w-full rounded-[10px] border border-line bg-white px-3 text-[15px] text-ink placeholder:text-ink-soft/70 focus:border-primary focus:ring-3 focus:ring-primary-soft focus:outline-none;
     }
 
+    .select {
+        @apply appearance-none bg-no-repeat pr-10;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356615b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-position: right 12px center;
+        background-size: 18px;
+    }
+
     .input-error {
         @apply border-danger focus:border-danger focus:ring-danger-soft;
     }
