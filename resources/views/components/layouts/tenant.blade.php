@@ -10,7 +10,7 @@
 <body class="min-h-screen bg-white">
     <header class="sticky top-0 z-30 border-b border-line bg-white">
         <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-4 sm:h-16">
-            <a href="{{ route('penyewa.beranda') }}" class="font-extrabold tracking-tight">{{ config('kost.nama') }}</a>
+            <a href="{{ route('penyewa.beranda') }}" class="font-extrabold tracking-tight">{{ kost('nama') }}</a>
 
             {{-- Menu atas untuk layar lebar --}}
             <nav class="hidden items-center gap-1 text-sm sm:flex" aria-label="Menu penyewa">

@@ -42,6 +42,6 @@ class WhatsAppLinkBuilder
      */
     public function toOwner(?string $message = null): string
     {
-        return $this->link((string) config('kost.whatsapp'), $message);
+        return $this->link((string) kost('whatsapp'), $message);
     }
 }

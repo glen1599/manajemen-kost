@@ -17,7 +17,7 @@
         aria-label="Menu admin"
     >
         <div class="flex h-16 items-center justify-between px-5">
-            <a href="{{ route('admin.dashboard') }}" class="font-extrabold tracking-tight">{{ config('kost.nama') }}</a>
+            <a href="{{ route('admin.dashboard') }}" class="font-extrabold tracking-tight">{{ kost('nama') }}</a>
             <button type="button" class="btn btn-ghost btn-sm -mr-2 lg:hidden" @click="drawer = false">
                 <x-lucide-x class="size-5" /><span class="sr-only">Tutup menu</span>
             </button>

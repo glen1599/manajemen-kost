@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\BookingStatus;
 use App\Enums\ContractStatus;
 use App\Enums\RoomStatus;
 use Database\Factories\RoomFactory;
@@ -76,6 +77,24 @@ class Room extends Model
     public function contracts(): HasMany
     {
         return $this->hasMany(Contract::class)->latest('start_date');
+    }
+
+    /**
+     * @return HasMany<Booking, $this>
+     */
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    /**
+     * Booking yang sudah diterima pemilik dan sedang menahan kamar ini.
+     *
+     * @return HasOne<Booking, $this>
+     */
+    public function acceptedBooking(): HasOne
+    {
+        return $this->hasOne(Booking::class)->where('status', BookingStatus::Diterima)->latestOfMany();
     }
 
     /**

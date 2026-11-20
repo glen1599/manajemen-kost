@@ -1,9 +1,9 @@
 @props(['title' => null, 'description' => null, 'image' => null, 'noindex' => false])
 
 @php
-    $siteName = config('kost.nama');
+    $siteName = kost('nama');
     $fullTitle = $title ? $title.' | '.$siteName : $siteName;
-    $description ??= config('kost.tagline');
+    $description ??= kost('tagline');
 @endphp
 
 <meta charset="utf-8">
@@ -28,3 +28,4 @@
     <meta name="twitter:card" content="{{ $image ? 'summary_large_image' : 'summary' }}">
 @endif
 @vite(['resources/css/app.css', 'resources/js/app.js'])
+@stack('head')

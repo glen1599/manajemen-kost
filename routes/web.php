@@ -12,6 +12,18 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', Public\HomeController::class)->name('beranda');
+Route::get('/kamar', [Public\RoomController::class, 'index'])->name('kamar.index');
+Route::get('/kamar/{room}', [Public\RoomController::class, 'show'])->name('kamar.show');
+
+Route::controller(Public\BookingController::class)->prefix('booking')->name('booking.')->group(function () {
+    Route::get('/', 'create')->name('create');
+    Route::post('/', 'store')->middleware('throttle:booking')->name('store');
+    Route::get('cek', 'checkForm')->name('cek');
+    Route::post('cek', 'check')->middleware('throttle:booking-check')->name('cek.store');
+    Route::get('status/{booking}', 'status')->middleware('signed')->name('status');
+});
+
+Route::get('/sitemap.xml', Public\SitemapController::class)->name('sitemap');
 
 /*
 |--------------------------------------------------------------------------
@@ -57,6 +69,22 @@ Route::prefix('admin')
             ->parameters(['kontrak' => 'contract']);
         Route::post('kontrak/{contract}/perpanjang', [Admin\ContractLifecycleController::class, 'extend'])->name('kontrak.perpanjang');
         Route::post('kontrak/{contract}/akhiri', [Admin\ContractLifecycleController::class, 'end'])->name('kontrak.akhiri');
+
+        // Booking dari calon penyewa
+        Route::controller(Admin\BookingController::class)->prefix('booking')->name('booking.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{booking}', 'show')->name('show');
+            Route::post('{booking}/terima', 'accept')->name('terima');
+            Route::post('{booking}/tolak', 'reject')->name('tolak');
+            Route::post('{booking}/batal', 'cancel')->name('batal');
+            Route::post('{booking}/dp', 'downPayment')->name('dp');
+            Route::get('{booking}/konversi', 'convertForm')->name('konversi');
+            Route::post('{booking}/konversi', 'convert')->name('konversi.store');
+        });
+
+        // Pengaturan profil kost
+        Route::get('pengaturan', [Admin\SettingsController::class, 'edit'])->name('pengaturan.edit');
+        Route::put('pengaturan', [Admin\SettingsController::class, 'update'])->name('pengaturan.update');
     });
 
 /*

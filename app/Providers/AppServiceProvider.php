@@ -2,9 +2,13 @@
 
 namespace App\Providers;
 
+use App\Services\SettingService;
 use App\Support\Rupiah;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -12,7 +16,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Satu instance per request agar pengaturan hanya dibaca sekali.
+        $this->app->scoped(SettingService::class);
     }
 
     public function boot(): void
@@ -22,6 +27,10 @@ class AppServiceProvider extends ServiceProvider
             'create' => 'tambah',
             'edit' => 'ubah',
         ]);
+
+        // Batas pengiriman formulir publik untuk mencegah spam.
+        RateLimiter::for('booking', fn (Request $request) => Limit::perHour(5)->by($request->ip()));
+        RateLimiter::for('booking-check', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
         // Tangkap query N+1 saat pengembangan.
         Model::preventLazyLoading(! $this->app->isProduction());

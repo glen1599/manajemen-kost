@@ -40,7 +40,9 @@
                     'text-[22px]' => $size === 'md',
                     'text-base' => $size === 'sm',
                 ])>{{ $room->doorNumber() }}</span>
-                <span class="truncate text-[11px] font-semibold">{{ $label }}</span>
+                @if ($size === 'md')
+                    <span class="truncate text-[11px] font-semibold">{{ $label }}</span>
+                @endif
                 <span class="absolute top-1/2 right-2 size-[5px] rounded-full bg-[var(--dot)]" aria-hidden="true"></span>
                 <span class="sr-only">{{ $room->name }}, {{ $room->status->label() }}</span>
             </{{ $tag }}>

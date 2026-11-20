@@ -2,19 +2,30 @@
 
 /*
 |--------------------------------------------------------------------------
-| Profil kost
+| Profil kost (nilai bawaan)
 |--------------------------------------------------------------------------
 |
-| Nilai bawaan di bawah ini adalah DATA CONTOH. Di tahap berikutnya profil
-| kost dipindahkan ke tabel `settings` agar bisa diubah pemilik dari halaman
-| Pengaturan tanpa menyentuh kode.
+| Semua nilai di bawah ini adalah DATA CONTOH. Nilai yang dipakai aplikasi
+| disimpan di tabel `settings` dan diubah pemilik lewat halaman Pengaturan.
+| File ini hanya menjadi nilai awal saat tabel masih kosong.
 |
 */
 
 return [
-    'nama' => env('KOST_NAMA', 'Kost Contoh'),
-    'tagline' => env('KOST_TAGLINE', 'Kamar bersih dan tenang, dekat pusat kota'),
-    'alamat' => env('KOST_ALAMAT', 'Jl. Contoh No. 1, Kasongan, Katingan'),
-    'whatsapp' => env('KOST_WHATSAPP', '080000000000'),
-    'data_contoh' => env('KOST_DATA_CONTOH', true),
+    'defaults' => [
+        'nama' => 'Kost Contoh',
+        'tagline' => 'Kamar bersih dan tenang, dekat pusat kota',
+        'deskripsi' => 'Kost 8 kamar dengan lingkungan yang tenang. Cocok untuk mahasiswa dan pekerja. Pemilik tinggal di dekat lokasi sehingga mudah dihubungi.',
+        'alamat' => 'Jl. Contoh No. 1, Kasongan, Katingan',
+        'whatsapp' => '080000000000',
+        'tipe' => 'campur',
+        'maps_embed' => '',
+        'maps_link' => '',
+        'aturan' => "Jam tamu sampai pukul 21.00\nTamu lawan jenis dilarang masuk kamar\nDilarang membawa hewan peliharaan\nJaga kebersihan dapur dan kamar mandi bersama\nPembayaran sewa paling lambat pada tanggal jatuh tempo",
+        'jam_survei' => 'Setiap hari, 08.00–17.00',
+        'bank_nama' => 'Bank Contoh',
+        'bank_nomor' => '0000000000',
+        'bank_atas_nama' => 'Pemilik Kost',
+        'data_contoh' => '1',
+    ],
 ];
