@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rencana Manajemen Kost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<style>
+:root{
+  --putih:#FFFFFF;
+  --kabut:#F4F6F5;      /* abu-abu sangat muda: pemisah, latar tabel */
+  --garis:#E3E8E5;      /* border 1px */
+  --tinta:#18201C;      /* teks utama, hampir hitam */
+  --tinta-2:#56615B;    /* teks sekunder */
+  --hijau:#0B7A45;      /* hijau daun: tombol & elemen aktif (kontras 5,4:1 dgn putih) */
+  --hijau-tua:#08623A;  /* hover/pressed */
+  --hijau-muda:#E7F4ED; /* latar lembut status hijau / nav aktif */
+  --kuning:#8A5A00; --kuning-muda:#FFF3D1;
+  --merah:#B42318;  --merah-muda:#FDECEA;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --bayang:0 1px 2px rgba(24,32,28,.05), 0 2px 8px rgba(24,32,28,.04);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--putih);color:var(--tinta);font:400 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;font-feature-settings:"tnum" 0}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--hijau)}
+:focus-visible{outline:2px solid var(--hijau);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--garis);background:var(--putih);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;gap:24px;align-items:center;height:60px;overflow-x:auto}
+header.top strong{white-space:nowrap}
+header.top nav{display:flex;gap:18px;font-size:14px;white-space:nowrap}
+header.top nav a{color:var(--tinta-2);text-decoration:none}
+header.top nav a:hover{color:var(--hijau)}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.15;letter-spacing:-.02em;margin:48px 0 12px;font-weight:800}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;font-weight:700}
+h3{font-size:18px;margin:28px 0 8px;font-weight:700}
+p{max-width:70ch;margin:0 0 12px}
+.lead{font-size:18px;color:var(--tinta-2);max-width:62ch}
+section.blok{padding:56px 0;border-top:1px solid var(--garis)}
+section.blok:first-of-type{border-top:0}
+.muted{color:var(--tinta-2)}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.panel{border:1px solid var(--garis);border-radius:var(--r-md);padding:20px;background:var(--putih)}
+.panel h3{margin-top:0}
+ul.rapat{margin:0;padding-left:20px}
+ul.rapat li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--garis);vertical-align:top}
+th{background:var(--kabut);font-weight:600;color:var(--tinta-2)}
+.tbl{border:1px solid var(--garis);border-radius:var(--r-md);overflow:auto}
+.tbl table th:first-child,.tbl table td:first-child{padding-left:16px}
+code,.kode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--kabut);padding:1px 6px;border-radius:6px}
+pre{background:var(--kabut);border:1px solid var(--garis);border-radius:var(--r-md);padding:16px;overflow:auto;font-size:13px;line-height:1.5}
+.contoh{display:inline-block;font-size:12px;font-weight:600;color:var(--kuning);background:var(--kuning-muda);padding:2px 8px;border-radius:999px;vertical-align:middle}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-hijau{color:var(--hijau);background:var(--hijau-muda)}
+.b-kuning{color:var(--kuning);background:var(--kuning-muda)}
+.b-merah{color:var(--merah);background:var(--merah-muda)}
+.b-abu{color:var(--tinta-2);background:var(--kabut)}
+
+/* buttons & inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;font:600 15px/1 inherit;font-family:inherit;border:1px solid transparent;cursor:pointer;text-decoration:none}
+.btn-hijau{background:var(--hijau);color:#fff}
+.btn-hijau:hover{background:var(--hijau-tua)}
+.btn-garis{background:#fff;color:var(--tinta);border-color:var(--garis)}
+.btn-garis:hover{border-color:var(--hijau);color:var(--hijau)}
+.btn svg{width:18px;height:18px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.field input,.field select{height:44px;border:1px solid var(--garis);border-radius:10px;padding:0 12px;font:400 15px "Plus Jakarta Sans",sans-serif;color:var(--tinta);background:#fff}
+.field input:focus{outline:none;border-color:var(--hijau);box-shadow:0 0 0 3px var(--hijau-muda)}
+.field .bantu{font-weight:400;color:var(--tinta-2);font-size:13px}
+
+/* swatches */
+.swatch{border:1px solid var(--garis);border-radius:var(--r-md);overflow:hidden}
+.swatch .warna{height:72px}
+.swatch .ket{padding:10px 12px;font-size:13px}
+.swatch .ket b{display:block;font-size:14px}
+
+/* PAPAN PINTU — elemen khas */
+.papan{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.pintu{border:1px solid var(--garis);border-radius:10px 10px 4px 4px;padding:10px 8px 8px;background:#fff;position:relative;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.pintu .no{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pintu .st{font-size:11px;font-weight:600}
+.pintu::after{content:"";position:absolute;right:8px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--garis)}
+.pintu.tersedia{border-color:#B8DCC8;background:var(--hijau-muda)} .pintu.tersedia .st{color:var(--hijau)} .pintu.tersedia::after{background:var(--hijau)}
+.pintu.dipesan{border-color:#F0D58C;background:var(--kuning-muda)} .pintu.dipesan .st{color:var(--kuning)} .pintu.dipesan::after{background:var(--kuning)}
+.pintu.terisi{border-color:#F3C3BE;background:var(--merah-muda)} .pintu.terisi .st{color:var(--merah)} .pintu.terisi::after{background:var(--merah)}
+@media (max-width:560px){.papan{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* mockup frames */
+.frame{border:1px solid var(--garis);border-radius:var(--r-lg);overflow:hidden;background:#fff;box-shadow:var(--bayang)}
+.frame .bar{height:32px;background:var(--kabut);border-bottom:1px solid var(--garis);display:flex;align-items:center;padding:0 12px;gap:6px;font-size:12px;color:var(--tinta-2)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:var(--garis);display:inline-block}
+.frame .bar span{margin-left:10px}
+.foto{background:repeating-linear-gradient(135deg,#E9EEEB 0 10px,#F1F4F2 10px 20px);border-radius:var(--r-md);display:flex;align-items:flex-end;padding:10px;color:var(--tinta-2);font-size:12px;font-weight:600}
+.mk-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--garis);font-size:14px}
+.mk-nav .menu{display:flex;gap:18px;color:var(--tinta-2)}
+.mk-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:28px 20px}
+.mk-hero h4{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.mk-kamar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 20px 24px}
+.kartu-kamar .foto{height:110px}
+.kartu-kamar .isi{padding:10px 2px 0;font-size:13px}
+.kartu-kamar .harga{font-weight:700;font-size:15px}
+@media (max-width:760px){.mk-hero{grid-template-columns:1fr}.mk-kamar{grid-template-columns:1fr 1fr}.mk-nav .menu{display:none}}
+
+.hp{width:300px;max-width:100%;border:1px solid var(--garis);border-radius:28px;padding:10px;background:#fff;box-shadow:var(--bayang);margin:0 auto}
+.hp .layar{border-radius:20px;overflow:hidden;border:1px solid var(--garis);height:580px;display:flex;flex-direction:column}
+.hp .isi{flex:1;overflow:hidden;padding:14px;font-size:13px}
+.hp .bawah{border-top:1px solid var(--garis);display:grid;grid-template-columns:repeat(4,1fr);font-size:10.5px;text-align:center;color:var(--tinta-2)}
+.hp .bawah div{padding:8px 0 10px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.hp .bawah .aktif{color:var(--hijau);font-weight:700}
+.hp .bawah svg{width:20px;height:20px}
+.hp .sticky{border-top:1px solid var(--garis);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hp .sticky .btn{height:40px;font-size:13px;padding:0 8px}
+
+.mk-admin{display:grid;grid-template-columns:200px 1fr;min-height:470px}
+.mk-side{border-right:1px solid var(--garis);padding:14px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.mk-side div{padding:8px 10px;border-radius:8px;color:var(--tinta-2);display:flex;gap:10px;align-items:center}
+.mk-side div svg{width:17px;height:17px}
+.mk-side .aktif{background:var(--hijau-muda);color:var(--hijau);font-weight:700}
+.mk-main{padding:18px 20px;background:#fff}
+.angka{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--garis);border-radius:var(--r-md);margin:12px 0 16px}
+.angka div{padding:12px 14px;border-left:1px solid var(--garis)}
+.angka div:first-child{border-left:0}
+.angka b{display:block;font-size:20px;letter-spacing:-.01em}
+.angka span{font-size:12px;color:var(--tinta-2)}
+@media (max-width:760px){.mk-admin{grid-template-columns:1fr}.mk-side{display:none}.angka{grid-template-columns:1fr 1fr}.angka div:nth-child(3){border-left:0;border-top:1px solid var(--garis)}.angka div:nth-child(4){border-top:1px solid var(--garis)}}
+.ikon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.mermaid{background:#fff;border:1px solid var(--garis);border-radius:var(--r-md);padding:12px;overflow:auto}
+.kolom-ket td:first-child{white-space:nowrap;font-weight:600}
+.alur{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin:6px 0 14px}
+.alur .panah{color:var(--tinta-2)}
+.tanya li{margin:8px 0}
+footer{border-top:1px solid var(--garis);padding:28px 0 48px;color:var(--tinta-2);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- set ikon outline (gaya Lucide) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r=".8"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5z"/><path d="M9 9h6M9 13h6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6l9-3 1.5 3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <strong>Manajemen Kost</strong>
+    <nav aria-label="Isi dokumen">
+      <a href="#ringkas">Ringkasan</a>
+      <a href="#erd">Database</a>
+      <a href="#halaman">Halaman</a>
+      <a href="#api">REST API</a>
+      <a href="#arsitektur">Struktur kode</a>
+      <a href="#desain">Konsep desain</a>
+      <a href="#tanya">Data yang dibutuhkan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="blok" id="ringkas">
+  <h1>Rencana Tahap 1: aplikasi manajemen kost 8 kamar</h1>
+  <p class="lead">Dokumen ini berisi struktur database, daftar halaman, rancangan REST API, struktur kode MVC, dan konsep desain. Belum ada kode aplikasi yang ditulis. Setelah disetujui, Tahap 2 dimulai: setup proyek, database, login, dan peran.</p>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="panel">
+      <h3>Teknologi yang dipakai</h3>
+      <ul class="rapat">
+        <li>Laravel versi stabil terbaru (versi pasti dicek saat setup), PHP 8.5</li>
+        <li>MySQL 8 lewat DBngin, <code>127.0.0.1:3306</code>, user <code>root</code></li>
+        <li>Blade + Tailwind CSS + Alpine.js, Chart.js untuk grafik</li>
+        <li>Laravel Breeze (Blade) untuk login, Sanctum untuk token API</li>
+        <li>DomPDF untuk kuitansi &amp; laporan PDF, Laravel Excel untuk ekspor .xlsx</li>
+        <li>Ikon outline satu set: Lucide</li>
+        <li>Pest/PHPUnit untuk Feature test</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Hasil cek lingkungan Mac (20 Nov 2026)</h3>
+      <ul class="rapat">
+        <li><span class="badge b-hijau">siap</span> PHP 8.5.12, Composer 2.11, Node 26, Git 2.54</li>
+        <li><span class="badge b-kuning">perlu dicek</span> Herd.app terpasang, tapi perintah <code>herd</code> belum ada di terminal. PHP yang aktif berasal dari Homebrew. Aplikasi tetap bisa jalan dengan <code>php artisan serve</code>.</li>
+        <li><span class="badge b-merah">belum jalan</span> MySQL di 127.0.0.1:3306 belum merespons. Nyalakan service MySQL di DBngin sebelum Tahap 2.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Keputusan desain sistem yang penting</h3>
+  <div class="tbl"><table>
+    <tr><th>Topik</th><th>Keputusan</th><th>Alasan</th></tr>
+    <tr><td>Status kamar</td><td>Disimpan di kolom <code>rooms.status</code>, diperbarui otomatis oleh <code>RoomStatusService</code> setiap kali kontrak atau booking berubah</td><td>Halaman publik cukup membaca satu kolom (cepat), tapi tetap konsisten dengan data kontrak</td></tr>
+    <tr><td>Tagihan otomatis</td><td>Perintah <code>tagihan:buat</code> berjalan harian lewat scheduler, membuat tagihan H-7 sebelum jatuh tempo untuk tiap kontrak aktif. Unik per kontrak per periode, jadi aman dijalankan berulang.</td><td>Tidak ada tagihan dobel walau scheduler jalan dua kali</td></tr>
+    <tr><td>Keterlambatan</td><td>Perintah <code>tagihan:tandai-terlambat</code> harian mengubah status ke <em>terlambat</em> dan menghitung denda lewat <code>LateFeeCalculator</code> (tetap atau per hari, bisa dimatikan)</td><td>Aturan denda diatur di halaman Pengaturan, bukan di kode</td></tr>
+    <tr><td>Komponen tagihan</td><td>Tabel <code>invoice_items</code>: sewa, listrik, air, lainnya. Total = jumlah item + denda.</td><td>Fleksibel untuk biaya tambahan per bulan</td></tr>
+    <tr><td>Pemasukan</td><td>Tidak dicatat dua kali. Laporan menghitung pemasukan dari pembayaran yang sudah diverifikasi + DP booking.</td><td>Satu sumber kebenaran, tidak bisa selisih</td></tr>
+    <tr><td>File sensitif</td><td>KTP, bukti transfer, dan foto nota disimpan di disk <code>local</code> (privat, di luar <code>public/</code>), dibuka lewat route yang dicek Policy. Foto kamar di disk <code>public</code>.</td><td>KTP tidak bisa dibuka lewat URL langsung</td></tr>
+    <tr><td>Uang</td><td>Disimpan sebagai bilangan bulat rupiah (<code>unsignedInteger</code>), ditampilkan sebagai <span class="num">Rp1.250.000</span></td><td>Menghindari pembulatan desimal</td></tr>
+    <tr><td>Status &amp; kategori</td><td>PHP Enum (<code>RoomStatus</code>, <code>InvoiceStatus</code>, dll.) dengan method <code>label()</code> dan <code>color()</code></td><td>Menunjukkan OOP, label Indonesia di satu tempat</td></tr>
+  </table></div>
+</section>
+
+<section class="blok" id="erd">
+  <h2>Struktur database (ERD)</h2>
+  <p class="muted">14 tabel inti. Tabel bawaan Laravel (sessions, cache, jobs, personal_access_tokens, password_reset_tokens) tidak digambar. Diagram ini juga akan dipakai di README (GitHub bisa menampilkan Mermaid).</p>
+  <pre class="mermaid">
+erDiagram
+  users ||--o| tenants : "akun login"
+  tenants ||--o{ contracts : memiliki
+  rooms ||--o{ contracts : disewa
+  rooms ||--o{ room_photos : punya
+  rooms }o--o{ facilities : "facility_room"
+  rooms ||--o{ bookings : dipesan
+  bookings |o--o| contracts : "dikonversi jadi"
+  contracts ||--o{ contracts : "diperpanjang (parent_id)"
+  contracts ||--o{ invoices : menghasilkan
+  invoices ||--|{ invoice_items : berisi
+  invoices ||--o{ payments : dibayar
+  tenants ||--o{ complaints : mengajukan
+  rooms ||--o{ complaints : lokasi
+  users ||--o{ expenses : mencatat
+  users ||--o{ announcements : menulis
+
+  users { bigint id PK
+    string name
+    string email UK
+    string phone
+    string password "bcrypt"
+    enum role "admin|penyewa" }
+  rooms { bigint id PK
+    string code UK "contoh: K01"
+    string name
+    tinyint floor
+    string size "3x4 m"
+    int monthly_price
+    text description
+    enum status "tersedia|dipesan|terisi" }
+  room_photos { bigint id PK
+    bigint room_id FK
+    string path
+    tinyint sort_order }
+  facilities { bigint id PK
+    string name
+    string icon
+    enum scope "kamar|umum" }
+  tenants { bigint id PK
+    bigint user_id FK "nullable"
+    string full_name
+    string nik
+    string phone
+    string origin_address
+    string occupation
+    string emergency_name
+    string emergency_phone
+    string emergency_relation
+    string ktp_path "disk privat" }
+  bookings { bigint id PK
+    string code UK "BK-2611-0001"
+    bigint room_id FK
+    string name
+    string phone
+    string email
+    date planned_move_in
+    tinyint duration_months
+    datetime survey_at
+    enum status "baru|diterima|ditolak|dikonversi|batal"
+    int dp_amount
+    datetime dp_paid_at
+    date dp_deadline
+    bigint contract_id FK "nullable" }
+  contracts { bigint id PK
+    string number UK
+    bigint tenant_id FK
+    bigint room_id FK
+    bigint booking_id FK "nullable"
+    bigint parent_id FK "nullable"
+    date start_date
+    date end_date
+    tinyint duration_months
+    int monthly_rent
+    int deposit
+    tinyint due_day
+    enum status "aktif|diperpanjang|selesai" }
+  invoices { bigint id PK
+    string number UK "INV-202612-K01"
+    bigint contract_id FK
+    date period "UK bersama contract_id"
+    date due_date
+    int late_fee
+    int total
+    enum status "belum_bayar|menunggu_verifikasi|lunas|terlambat"
+    datetime paid_at }
+  invoice_items { bigint id PK
+    bigint invoice_id FK
+    enum type "sewa|listrik|air|lainnya"
+    string description
+    int amount }
+  payments { bigint id PK
+    bigint invoice_id FK
+    int amount
+    enum method "transfer|tunai"
+    string proof_path "disk privat"
+    enum status "menunggu|diterima|ditolak"
+    string receipt_number
+    bigint verified_by FK
+    datetime verified_at
+    string reject_reason }
+  expenses { bigint id PK
+    enum category "listrik|air|internet|perbaikan|kebersihan|lainnya"
+    int amount
+    date spent_at
+    string description
+    string receipt_path "disk privat"
+    bigint created_by FK }
+  complaints { bigint id PK
+    bigint tenant_id FK
+    bigint room_id FK
+    string title
+    text description
+    string photo_path
+    enum status "diajukan|diproses|selesai"
+    text admin_note
+    datetime resolved_at }
+  announcements { bigint id PK
+    string title
+    text body
+    boolean is_pinned
+    datetime published_at
+    bigint created_by FK }
+  settings { string key PK
+    text value }
+  </pre>
+  <p class="small muted" style="margin-top:10px">Tabel <code>settings</code> (key–value) menyimpan profil kost: nama, alamat, nomor WhatsApp, embed peta, aturan kost, rekening transfer, hari jatuh tempo default, dan aturan denda. Riwayat penghuni per kamar diambil dari <code>contracts</code> per <code>room_id</code>.</p>
+
+  <h3>Alur status</h3>
+  <p class="small"><b>Booking</b></p>
+  <div class="alur"><span class="badge b-kuning">baru</span><span class="panah">ke</span><span class="badge b-hijau">diterima</span><span class="muted small">(kamar jadi <em>dipesan</em>, DP &amp; batas pelunasan dicatat)</span><span class="panah">ke</span><span class="badge b-abu">dikonversi</span><span class="muted small">(penyewa + kontrak dibuat, kamar jadi <em>terisi</em>)</span></div>
+  <div class="alur"><span class="badge b-kuning">baru</span><span class="panah">atau</span><span class="badge b-merah">ditolak</span><span class="panah">/</span><span class="badge b-abu">batal</span><span class="muted small">(kamar kembali <em>tersedia</em>)</span></div>
+  <p class="small"><b>Tagihan</b></p>
+  <div class="alur"><span class="badge b-abu">belum bayar</span><span class="panah">penyewa unggah bukti</span><span class="badge b-kuning">menunggu verifikasi</span><span class="panah">admin setujui</span><span class="badge b-hijau">lunas</span><span class="muted small">(kuitansi PDF terbit)</span></div>
+  <div class="alur"><span class="badge b-abu">belum bayar</span><span class="panah">lewat jatuh tempo</span><span class="badge b-merah">terlambat</span><span class="muted small">(denda dihitung; bisa dibayar tunai/transfer jadi lunas)</span></div>
+</section>
+
+<section class="blok" id="halaman">
+  <h2>Daftar halaman</h2>
+  <p class="muted">Tiga area dengan middleware peran terpisah: publik tanpa login, <code>/admin</code> untuk pemilik, <code>/penyewa</code> untuk penghuni.</p>
+  <div class="grid3" style="margin-top:20px">
+    <div class="panel">
+      <h3>Publik</h3>
+      <ul class="rapat small">
+        <li><b>Beranda</b>: foto utama, papan 8 pintu, fasilitas umum, aturan kost, peta, tombol WhatsApp</li>
+        <li><b>Daftar kamar</b>: filter status &amp; harga</li>
+        <li><b>Detail kamar</b>: galeri foto, ukuran, fasilitas, harga, tombol Booking/Survei &amp; Tanya via WhatsApp</li>
+        <li><b>Form booking</b>: data diri, kamar, tanggal masuk, durasi, jadwal survei</li>
+        <li><b>Booking terkirim</b> + cek status booking lewat kode</li>
+        <li><b>Masuk</b> (admin &amp; penyewa satu pintu, diarahkan sesuai peran)</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Admin / Pemilik</h3>
+      <ul class="rapat small">
+        <li><b>Dashboard</b>: ringkasan, papan pintu, jatuh tempo &amp; terlambat</li>
+        <li><b>Kamar</b>: daftar, tambah/ubah, foto, riwayat penghuni</li>
+        <li><b>Penyewa</b>: daftar, detail, KTP (privat), buat akun portal</li>
+        <li><b>Kontrak</b>: buat, perpanjang, akhiri</li>
+        <li><b>Booking</b>: terima/tolak, catat DP, konversi ke kontrak</li>
+        <li><b>Tagihan</b>: filter status/bulan, komponen biaya, catat tunai, kirim pengingat WhatsApp, kuitansi</li>
+        <li><b>Verifikasi pembayaran</b>: antrean bukti transfer</li>
+        <li><b>Pengeluaran</b>: catat + foto nota</li>
+        <li><b>Laporan</b>: bulanan/tahunan, grafik, tunggakan, ekspor PDF &amp; Excel</li>
+        <li><b>Keluhan</b>, <b>Pengumuman</b>, <b>Pengaturan</b> kost</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Portal penyewa</h3>
+      <ul class="rapat small">
+        <li><b>Beranda</b>: tagihan berjalan, tombol bayar, pengumuman terbaru</li>
+        <li><b>Tagihan</b>: daftar &amp; detail, unggah bukti transfer</li>
+        <li><b>Riwayat pembayaran</b>: unduh kuitansi PDF</li>
+        <li><b>Kontrak saya</b>: kamar, masa sewa, deposit</li>
+        <li><b>Keluhan</b>: ajukan dengan foto, pantau status</li>
+        <li><b>Pengumuman</b></li>
+        <li><b>Akun</b>: ubah profil &amp; kata sandi</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">Di HP, menu portal ada di bar bawah (4 tombol) agar mudah dijangkau jempol.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="api">
+  <h2>Rancangan REST API</h2>
+  <p class="muted">Prefix <code>/api/v1</code>, token Sanctum di header <code>Authorization: Bearer …</code>. Semua respons memakai format yang sama melalui API Resource dan satu trait <code>ApiResponse</code>.</p>
+  <div class="tbl" style="margin-top:16px"><table>
+    <tr><th>Metode</th><th>Endpoint</th><th>Akses</th><th>Fungsi</th></tr>
+    <tr><td>POST</td><td><code>/auth/login</code></td><td>publik</td><td>Tukar email + kata sandi dengan token</td></tr>
+    <tr><td>POST</td><td><code>/auth/logout</code></td><td>token</td><td>Cabut token aktif</td></tr>
+    <tr><td>GET</td><td><code>/auth/me</code></td><td>token</td><td>Profil pengguna</td></tr>
+    <tr><td>GET</td><td><code>/kamar</code>, <code>/kamar/{kode}</code></td><td>publik</td><td>Daftar &amp; detail kamar dengan status ketersediaan</td></tr>
+    <tr><td>POST</td><td><code>/booking</code></td><td>publik (dibatasi rate limit)</td><td>Ajukan booking</td></tr>
+    <tr><td>GET</td><td><code>/booking/{kode}</code></td><td>publik + no. HP</td><td>Cek status booking</td></tr>
+    <tr><td>GET</td><td><code>/tagihan</code>, <code>/tagihan/{id}</code></td><td>penyewa</td><td>Tagihan milik penyewa sendiri</td></tr>
+    <tr><td>POST</td><td><code>/tagihan/{id}/pembayaran</code></td><td>penyewa</td><td>Unggah bukti transfer (multipart)</td></tr>
+    <tr><td>GET</td><td><code>/pembayaran</code></td><td>penyewa</td><td>Riwayat pembayaran</td></tr>
+    <tr><td>GET/POST</td><td><code>/keluhan</code>, <code>/keluhan/{id}</code></td><td>penyewa</td><td>Daftar &amp; ajukan keluhan</td></tr>
+    <tr><td>GET</td><td><code>/pengumuman</code></td><td>penyewa</td><td>Pengumuman terbaru</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:16px">
+<pre>// 200 OK
+{
+  "success": true,
+  "message": "Daftar kamar berhasil diambil.",
+  "data": [
+    { "kode": "K01", "nama": "Kamar 1", "harga_per_bulan": 800000,
+      "status": "tersedia", "status_label": "Tersedia" }
+  ],
+  "meta": { "total": 8 }
+}</pre>
+<pre>// 422 Unprocessable Content
+{
+  "success": false,
+  "message": "Data yang dikirim tidak valid.",
+  "errors": {
+    "tanggal_masuk": ["Tanggal masuk tidak boleh sebelum hari ini."]
+  }
+}</pre>
+  </div>
+</section>
+
+<section class="blok" id="arsitektur">
+  <h2>Struktur kode (MVC + OOP)</h2>
+  <p class="muted">Controller tipis: menerima request, memanggil Service, mengembalikan view atau JSON. Aturan bisnis ada di Service supaya bisa dipakai bersama oleh web, API, dan scheduler, serta mudah diuji.</p>
+<pre>app/
+├── Enums/              RoomStatus, BookingStatus, ContractStatus, InvoiceStatus,
+│                       PaymentStatus, PaymentMethod, ExpenseCategory, ComplaintStatus, UserRole
+├── Models/             User, Room, RoomPhoto, Facility, Tenant, Booking, Contract,
+│                       Invoice, InvoiceItem, Payment, Expense, Complaint, Announcement, Setting
+├── Services/
+│   ├── RoomStatusService.php         sinkron status kamar dari kontrak & booking
+│   ├── BookingService.php            terima, tolak, catat DP, konversi ke penyewa + kontrak
+│   ├── ContractService.php           buat, perpanjang, akhiri
+│   ├── InvoiceGenerator.php          buat tagihan bulanan (idempoten)
+│   ├── LateFeeCalculator.php         hitung denda sesuai pengaturan
+│   ├── PaymentService.php            unggah bukti, verifikasi, catat tunai, nomor kuitansi
+│   ├── FinancialReportService.php    pemasukan, pengeluaran, laba, tunggakan, okupansi
+│   ├── ReceiptPdfService.php         kuitansi PDF
+│   └── WhatsAppLinkBuilder.php       link wa.me + pesan tagihan terisi
+├── Console/Commands/   GenerateMonthlyInvoices (tagihan:buat), MarkOverdueInvoices
+├── Http/
+│   ├── Controllers/Public|Admin|Tenant|Api/V1
+│   ├── Requests/       StoreBookingRequest, UploadPaymentProofRequest, StoreExpenseRequest, …
+│   ├── Resources/      RoomResource, InvoiceResource, … (bentuk JSON API)
+│   └── Middleware/     EnsureUserHasRole
+├── Policies/           InvoicePolicy, PaymentPolicy, ComplaintPolicy, TenantPolicy
+└── Exports/            FinancialReportExport (Excel)
+database/  migrations · factories · seeders (8 kamar, admin, 5 penyewa contoh, 6 bulan riwayat)
+tests/Feature/  Booking, InvoiceGeneration, PaymentVerification, Authorization, Api</pre>
+</section>
+
+<section class="blok" id="desain">
+  <h2>Konsep desain</h2>
+  <p>Skill desain yang dipakai: <b>frontend-design</b>. Arah dari brief sudah jelas (putih, satu hijau, sudut membulat sedang, bayangan halus). Yang saya tentukan sendiri ada tiga hal di bawah, ditambah satu elemen khas yang membuat aplikasi ini tidak terlihat seperti template.</p>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel">
+      <h3>Elemen khas: papan 8 pintu</h3>
+      <p class="small">Kost ini punya tepat 8 pintu, jadi ketersediaan ditampilkan sebagai deretan pintu bernomor, seperti papan kunci di meja depan kost. Satu komponen yang sama dipakai di beranda publik (calon penyewa langsung tahu kamar mana yang kosong) dan di dashboard admin (pemilik melihat kondisi seluruh kost sekilas). Selebihnya tampilan sengaja tenang.</p>
+    </div>
+    <div class="panel">
+      <h3>Yang sengaja dihindari</h3>
+      <ul class="rapat small">
+        <li>Tidak ada gradien, glassmorphism, glow, atau emoji</li>
+        <li>Angka dashboard dalam satu baris bergaris pemisah, bukan empat kartu bertumpuk</li>
+        <li>Tidak ada label kecil HURUF KAPITAL di atas setiap judul</li>
+        <li>Animasi hanya untuk respons aksi (buka menu, unggah berhasil)</li>
+        <li>Hijau tidak meniru hijau merek marketplace atau ojek daring; dipilih lebih tua agar teks putih di tombol tetap terbaca (kontras 5,4:1)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Palet warna</h3>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div class="swatch"><div class="warna" style="background:#FFFFFF;border-bottom:1px solid var(--garis)"></div><div class="ket"><b>Putih</b>#FFFFFF · latar utama</div></div>
+    <div class="swatch"><div class="warna" style="background:#F4F6F5"></div><div class="ket"><b>Kabut</b>#F4F6F5 · pemisah, kepala tabel</div></div>
+    <div class="swatch"><div class="warna" style="background:#E3E8E5"></div><div class="ket"><b>Garis</b>#E3E8E5 · border 1px</div></div>
+    <div class="swatch"><div class="warna" style="background:#18201C"></div><div class="ket"><b>Tinta</b>#18201C · teks utama</div></div>
+    <div class="swatch"><div class="warna" style="background:#0B7A45"></div><div class="ket"><b>Hijau daun</b>#0B7A45 · tombol, aktif</div></div>
+    <div class="swatch"><div class="warna" style="background:#E7F4ED"></div><div class="ket"><b>Hijau muda</b>#E7F4ED · latar aktif</div></div>
+  </div>
+  <p class="small" style="margin-top:14px">Warna status: <span class="badge b-hijau">Lunas</span> <span class="badge b-hijau">Tersedia</span> <span class="badge b-kuning">Menunggu verifikasi</span> <span class="badge b-kuning">Dipesan</span> <span class="badge b-merah">Terlambat</span> <span class="badge b-merah">Terisi</span> <span class="badge b-abu">Belum bayar</span></p>
+
+  <h3>Tipografi</h3>
+  <div class="panel">
+    <p class="small muted">Satu keluarga huruf: <b>Plus Jakarta Sans</b>. Dipilih karena dirancang di Indonesia (awalnya untuk identitas kota Jakarta) dan nyaman untuk teks Bahasa Indonesia yang kata-katanya panjang. Angka rupiah memakai angka tabular agar kolom nominal rata.</p>
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <div style="font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.15">Kamar bersih, dekat kampus</div>
+      <div style="font-size:24px;font-weight:700;letter-spacing:-.01em">Tagihan Desember 2026</div>
+      <div style="font-size:18px;font-weight:600">Kamar 3 · 3×4 m · kamar mandi dalam</div>
+      <div style="font-size:16px">Teks isi 16px, tinggi baris 1,6. Paragraf dibatasi sekitar 70 karakter agar enak dibaca di layar lebar.</div>
+      <div style="font-size:14px;color:var(--tinta-2)">Teks bantu 14px, misalnya keterangan di bawah kolom formulir.</div>
+      <div class="num" style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">Rp1.250.000 &nbsp; Rp800.000</div>
+    </div>
+  </div>
+
+  <h3>Komponen dasar</h3>
+  <div class="grid2">
+    <div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start">
+      <a class="btn btn-hijau" href="#desain"><svg class="ikon"><use href="#i-cal"/></svg>Booking survei</a>
+      <a class="btn btn-garis" href="#desain"><svg class="ikon"><use href="#i-chat"/></svg>Tanya via WhatsApp</a>
+      <a class="btn btn-garis" href="#desain"><svg class="ikon"><use href="#i-upload"/></svg>Unggah bukti transfer</a>
+      <p class="small muted" style="margin:6px 0 0">Tinggi tombol 44px (nyaman disentuh di HP), radius 10px. Kartu dan panel radius 12px, foto 12–16px.</p>
+    </div>
+    <div class="panel" style="display:grid;gap:14px">
+      <label class="field">Rencana tanggal masuk<input type="text" value="1 Desember 2026"></label>
+      <label class="field">Nomor WhatsApp<input type="text" placeholder="08xxxxxxxxxx"><span class="bantu">Dipakai pemilik untuk konfirmasi jadwal survei.</span></label>
+    </div>
+  </div>
+
+  <h3>Papan 8 pintu <span class="contoh">data contoh</span></h3>
+  <div class="papan" role="list" aria-label="Status 8 kamar">
+    <div class="pintu terisi" role="listitem"><span class="no">1</span><span class="st">Terisi</span></div>
+    <div class="pintu terisi" role="listitem"><span class="no">2</span><span class="st">Terisi</span></div>
+    <div class="pintu tersedia" role="listitem"><span class="no">3</span><span class="st">Tersedia</span></div>
+    <div class="pintu terisi" role="listitem"><span class="no">4</span><span class="st">Terisi</span></div>
+    <div class="pintu dipesan" role="listitem"><span class="no">5</span><span class="st">Dipesan</span></div>
+    <div class="pintu terisi" role="listitem"><span class="no">6</span><span class="st">Terisi</span></div>
+    <div class="pintu tersedia" role="listitem"><span class="no">7</span><span class="st">Tersedia</span></div>
+    <div class="pintu terisi" role="listitem"><span class="no">8</span><span class="st">Terisi</span></div>
+  </div>
+
+  <h3>Susunan beranda publik (desktop) <span class="contoh">data contoh</span></h3>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>kost-contoh.test</span></div>
+    <div class="mk-nav"><b>Kost Contoh</b><div class="menu"><span>Kamar</span><span>Fasilitas</span><span>Aturan</span><span>Lokasi</span></div><span class="btn btn-hijau" style="height:36px;font-size:13px">Booking survei</span></div>
+    <div class="mk-hero">
+      <div>
+        <h4>Kamar bersih dan tenang di Kasongan, mulai Rp700.000 per bulan</h4>
+        <p class="small muted">Contoh kalimat pembuka. Isi akhir mengikuti data asli kost dari Anda.</p>
+        <p class="small" style="margin:14px 0 8px"><b>2 dari 8 kamar tersedia</b> <span class="muted">· diperbarui otomatis</span></p>
+        <div class="papan" style="grid-template-columns:repeat(8,1fr);gap:6px">
+          <div class="pintu terisi" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">1</span></div>
+          <div class="pintu terisi" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">2</span></div>
+          <div class="pintu tersedia" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">3</span></div>
+          <div class="pintu terisi" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">4</span></div>
+          <div class="pintu dipesan" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">5</span></div>
+          <div class="pintu terisi" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">6</span></div>
+          <div class="pintu tersedia" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">7</span></div>
+          <div class="pintu terisi" style="min-height:58px;padding:7px 6px"><span class="no" style="font-size:16px">8</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><span class="btn btn-hijau">Lihat kamar kosong</span><span class="btn btn-garis"><svg class="ikon"><use href="#i-chat"/></svg>Tanya via WhatsApp</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:280px">
+        <div class="foto" style="grid-row:1/3">Foto kamar utama</div>
+        <div class="foto">Kamar mandi</div>
+        <div class="foto">Area depan</div>
+      </div>
+    </div>
+    <div style="padding:0 20px 10px;display:flex;justify-content:space-between;align-items:baseline"><b>Pilih kamar</b><span class="small muted">Tersedia · Dipesan · Terisi</span></div>
+    <div class="mk-kamar">
+      <div class="kartu-kamar"><div class="foto">Kamar 3</div><div class="isi"><span class="badge b-hijau">Tersedia</span><div style="margin-top:6px">3×4 m · KM dalam · AC</div><div class="harga num">Rp850.000<span class="muted" style="font-weight:400;font-size:12px"> /bulan</span></div></div></div>
+      <div class="kartu-kamar"><div class="foto">Kamar 5</div><div class="isi"><span class="badge b-kuning">Dipesan</span><div style="margin-top:6px">3×3 m · KM dalam</div><div class="harga num">Rp750.000<span class="muted" style="font-weight:400;font-size:12px"> /bulan</span></div></div></div>
+      <div class="kartu-kamar"><div class="foto">Kamar 7</div><div class="isi"><span class="badge b-hijau">Tersedia</span><div style="margin-top:6px">3×3 m · KM luar</div><div class="harga num">Rp700.000<span class="muted" style="font-weight:400;font-size:12px"> /bulan</span></div></div></div>
+      <div class="kartu-kamar"><div class="foto">Kamar 1</div><div class="isi"><span class="badge b-merah">Terisi</span><div style="margin-top:6px">3×4 m · KM dalam · AC</div><div class="harga num">Rp850.000<span class="muted" style="font-weight:400;font-size:12px"> /bulan</span></div></div></div>
+    </div>
+    <div style="border-top:1px solid var(--garis);background:var(--kabut);padding:14px 20px;font-size:13px;color:var(--tinta-2)">Di bawahnya: fasilitas umum (ikon outline + teks), aturan kost (daftar singkat), peta lokasi, kontak WhatsApp.</div>
+  </div>
+  <p class="small muted" style="margin-top:10px">Foto memegang peran utama: kolase tiga foto di kanan, dan setiap kartu kamar dibuka dengan foto. Kalimat pembuka menyebut lokasi dan harga mulai, karena dua hal itu yang pertama dicari calon penyewa.</p>
+
+  <div class="grid2" style="margin-top:32px;align-items:start">
+    <div>
+      <h3 style="margin-top:0">Detail kamar di HP <span class="contoh">data contoh</span></h3>
+      <div class="hp"><div class="layar">
+        <div class="foto" style="height:200px;border-radius:0">Galeri foto kamar (geser)</div>
+        <div class="isi">
+          <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Kamar 3</b><span class="badge b-hijau">Tersedia</span></div>
+          <div class="num" style="font-size:20px;font-weight:800;margin:6px 0">Rp850.000 <span class="muted" style="font-size:12px;font-weight:400">/bulan</span></div>
+          <div class="muted">3×4 m · lantai 1</div>
+          <div style="border-top:1px solid var(--garis);margin:12px 0;padding-top:10px"><b>Fasilitas kamar</b>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px" class="muted"><span>Kasur &amp; lemari</span><span>Kamar mandi dalam</span><span>AC</span><span>Meja belajar</span></div>
+          </div>
+          <div style="border-top:1px solid var(--garis);padding-top:10px"><b>Sudah termasuk</b><p class="muted" style="margin:4px 0 0">Wi-Fi, air, kebersihan area bersama</p></div>
+        </div>
+        <div class="sticky"><span class="btn btn-garis"><svg class="ikon"><use href="#i-chat"/></svg>WhatsApp</span><span class="btn btn-hijau">Booking survei</span></div>
+      </div></div>
+      <p class="small muted" style="margin-top:10px;text-align:center">Dua tombol menempel di bawah layar.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Portal penyewa di HP <span class="contoh">data contoh</span></h3>
+      <div class="hp"><div class="layar">
+        <div class="isi">
+          <div class="muted">Halo, Budi (contoh)</div>
+          <b style="font-size:16px">Kamar 4</b>
+          <div class="panel" style="padding:14px;margin:12px 0;border-color:#F0D58C">
+            <div style="display:flex;justify-content:space-between"><span class="muted">Tagihan Desember</span><span class="badge b-kuning">Jatuh tempo 3 hari lagi</span></div>
+            <div class="num" style="font-size:24px;font-weight:800;margin:6px 0 2px">Rp935.000</div>
+            <div class="muted small" style="font-size:12px">Sewa Rp800.000 · Listrik Rp120.000 · Air Rp15.000</div>
+            <span class="btn btn-hijau" style="width:100%;margin-top:12px;height:40px"><svg class="ikon"><use href="#i-upload"/></svg>Unggah bukti transfer</span>
+          </div>
+          <b>Pengumuman</b>
+          <div style="border-bottom:1px solid var(--garis);padding:8px 0"><div>Pemadaman air Sabtu pagi</div><div class="muted" style="font-size:12px">18 Nov 2026</div></div>
+          <b style="display:block;margin-top:12px">Keluhan saya</b>
+          <div style="display:flex;justify-content:space-between;padding:8px 0"><span>Kran kamar mandi bocor</span><span class="badge b-kuning">Diproses</span></div>
+        </div>
+        <div class="bawah">
+          <div class="aktif"><svg class="ikon"><use href="#i-home"/></svg>Beranda</div>
+          <div><svg class="ikon"><use href="#i-receipt"/></svg>Tagihan</div>
+          <div><svg class="ikon"><use href="#i-wrench"/></svg>Keluhan</div>
+          <div><svg class="ikon"><use href="#i-user"/></svg>Akun</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:36px">Dashboard admin (desktop) <span class="contoh">data contoh</span></h3>
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span>kost-contoh.test/admin</span></div>
+    <div class="mk-admin">
+      <div class="mk-side">
+        <b style="padding:4px 10px 12px">Kost Contoh</b>
+        <div class="aktif"><svg class="ikon"><use href="#i-home"/></svg>Dashboard</div>
+        <div><svg class="ikon"><use href="#i-door"/></svg>Kamar</div>
+        <div><svg class="ikon"><use href="#i-users"/></svg>Penyewa</div>
+        <div><svg class="ikon"><use href="#i-file"/></svg>Kontrak</div>
+        <div><svg class="ikon"><use href="#i-cal"/></svg>Booking</div>
+        <div><svg class="ikon"><use href="#i-receipt"/></svg>Tagihan</div>
+        <div><svg class="ikon"><use href="#i-wallet"/></svg>Pengeluaran</div>
+        <div><svg class="ikon"><use href="#i-chart"/></svg>Laporan</div>
+        <div><svg class="ikon"><use href="#i-wrench"/></svg>Keluhan</div>
+        <div><svg class="ikon"><use href="#i-bell"/></svg>Pengumuman</div>
+        <div><svg class="ikon"><use href="#i-gear"/></svg>Pengaturan</div>
+      </div>
+      <div class="mk-main">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><b style="font-size:20px">Ringkasan November 2026</b><span class="small muted">2 booking baru · 1 keluhan terbuka</span></div>
+        <div class="angka num">
+          <div><b>6 / 8</b><span>Kamar terisi (75%)</span></div>
+          <div><b>Rp4.950.000</b><span>Pendapatan bulan ini</span></div>
+          <div><b style="color:var(--merah)">Rp1.735.000</b><span>Total tunggakan</span></div>
+          <div><b>Rp1.120.000</b><span>Pengeluaran bulan ini</span></div>
+        </div>
+        <div class="papan" style="gap:6px;margin-bottom:16px">
+          <div class="pintu terisi" style="min-height:62px"><span class="no" style="font-size:16px">1</span><span class="st">Ani</span></div>
+          <div class="pintu terisi" style="min-height:62px"><span class="no" style="font-size:16px">2</span><span class="st">Rudi</span></div>
+          <div class="pintu tersedia" style="min-height:62px"><span class="no" style="font-size:16px">3</span><span class="st">Kosong</span></div>
+          <div class="pintu terisi" style="min-height:62px"><span class="no" style="font-size:16px">4</span><span class="st">Budi</span></div>
+          <div class="pintu dipesan" style="min-height:62px"><span class="no" style="font-size:16px">5</span><span class="st">Dipesan</span></div>
+          <div class="pintu terisi" style="min-height:62px"><span class="no" style="font-size:16px">6</span><span class="st">Sari</span></div>
+          <div class="pintu tersedia" style="min-height:62px"><span class="no" style="font-size:16px">7</span><span class="st">Kosong</span></div>
+          <div class="pintu terisi" style="min-height:62px"><span class="no" style="font-size:16px">8</span><span class="st">Dewi</span></div>
+        </div>
+        <b style="font-size:14px">Perlu ditindaklanjuti</b>
+        <div class="tbl" style="margin-top:8px"><table class="num">
+          <tr><th>Kamar</th><th>Penyewa</th><th>Jatuh tempo</th><th>Jumlah</th><th>Status</th><th></th></tr>
+          <tr><td>2</td><td>Rudi</td><td>5 Nov</td><td>Rp850.000</td><td><span class="badge b-merah">Terlambat</span></td><td><a href="#desain" class="small">Kirim pengingat</a></td></tr>
+          <tr><td>6</td><td>Sari</td><td>20 Nov</td><td>Rp885.000</td><td><span class="badge b-kuning">Menunggu verifikasi</span></td><td><a href="#desain" class="small">Periksa bukti</a></td></tr>
+          <tr><td>4</td><td>Budi</td><td>23 Nov</td><td>Rp935.000</td><td><span class="badge b-abu">Belum bayar</span></td><td><a href="#desain" class="small">Kirim pengingat</a></td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:10px">Di HP, sidebar admin berubah menjadi menu tarik dari kiri, angka ringkasan menjadi 2×2, dan tabel tagihan menjadi daftar baris.</p>
+</section>
+
+<section class="blok" id="tanya">
+  <h2>Data asli yang saya butuhkan</h2>
+  <p>Sampai data ini diisi, seeder memakai data contoh yang ditandai jelas (nama "Kost Contoh", alamat "Jl. Contoh No. 1", nomor WhatsApp <code>0800-0000-0000</code>).</p>
+  <ol class="tanya">
+    <li><b>Nama kost</b> dan <b>alamat lengkap</b> (ditambah titik Google Maps bila ada, untuk embed peta)</li>
+    <li><b>Harga per kamar</b> untuk kamar 1–8, beserta ukuran dan lantai masing-masing</li>
+    <li><b>Fasilitas</b>: fasilitas tiap kamar (kasur, lemari, KM dalam/luar, AC/kipas, dll.) dan fasilitas umum (Wi-Fi, dapur, parkir, CCTV, dll.)</li>
+    <li><b>Aturan kost</b> (jam tamu, jam malam, khusus putra/putri/campur, hewan peliharaan, dll.)</li>
+    <li><b>Nomor WhatsApp</b> pemilik untuk tombol "Tanya via WhatsApp"</li>
+    <li><b>Pembayaran</b>: jatuh tempo mengikuti tanggal masuk tiap penyewa, atau satu tanggal yang sama (misalnya tiap tanggal 5)? Rekening transfer yang ditampilkan ke penyewa?</li>
+    <li><b>Denda keterlambatan</b>: dipakai atau tidak; kalau dipakai, nominal tetap atau per hari, dan berapa hari toleransinya?</li>
+    <li><b>Listrik dan air</b>: sudah termasuk sewa, token sendiri, atau ditagih bulanan berdasarkan meteran?</li>
+    <li><b>Foto kamar</b>: ada foto asli? Kalau belum, sementara saya pakai foto placeholder netral.</li>
+  </ol>
+</section>
+
+<section class="blok">
+  <h2>Tahap 2 setelah disetujui</h2>
+  <ul class="rapat">
+    <li>Buat proyek Laravel + Git, sambungkan MySQL (database <code>kost_db</code>)</li>
+    <li>Pasang Tailwind dengan token warna di atas, font Plus Jakarta Sans, ikon Lucide</li>
+    <li>Login (Breeze, Blade), kolom peran di <code>users</code>, middleware <code>role:admin</code> / <code>role:penyewa</code></li>
+    <li>Layout dasar: layout publik, layout admin (sidebar), layout penyewa (bar bawah di HP)</li>
+    <li>Seeder akun admin &amp; penyewa demo, Feature test hak akses awal, commit pertama</li>
+  </ul>
+</section>
+
+</main>
+<footer><div class="wrap">Rencana Tahap 1 · disusun 20 November 2026 · semua nama, harga, dan alamat di dokumen ini adalah data contoh.</div></footer>
+
+<script>
+  mermaid.initialize({ startOnLoad:true, theme:'base', themeVariables:{
+    fontFamily:'Plus Jakarta Sans, sans-serif', fontSize:'13px',
+    primaryColor:'#FFFFFF', primaryBorderColor:'#B8DCC8', primaryTextColor:'#18201C',
+    lineColor:'#56615B', tertiaryColor:'#F4F6F5' }, er:{ layoutDirection:'TB', useMaxWidth:true } });
+</script>
+</body>
+</html>
