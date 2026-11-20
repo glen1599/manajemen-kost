@@ -78,6 +78,16 @@ class Contract extends Model
         return $this->hasOne(Contract::class, 'parent_id');
     }
 
+    /**
+     * Booking asal kontrak ini, bila kontrak dibuat dari booking.
+     *
+     * @return HasOne<Booking, $this>
+     */
+    public function booking(): HasOne
+    {
+        return $this->hasOne(Booking::class);
+    }
+
     #[Scope]
     protected function active(Builder $query): void
     {

@@ -19,7 +19,7 @@ class TenantAccountController extends Controller
             $request->validated('password'),
         );
 
-        $message = "Halo {$tenant->full_name}, akun portal penyewa ".config('kost.nama')." sudah dibuat.\n"
+        $message = "Halo {$tenant->full_name}, akun portal penyewa ".kost('nama')." sudah dibuat.\n"
             .'Alamat: '.route('login')."\n"
             ."Email: {$user->email}\n"
             ."Kata sandi: {$password}\n"
