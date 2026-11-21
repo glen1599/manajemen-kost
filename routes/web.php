@@ -95,6 +95,13 @@ Route::prefix('admin')
             Route::post('tagihan/{invoice}/pembayaran/{payment}/tolak', [Admin\PaymentController::class, 'reject'])->name('tagihan.pembayaran.tolak');
         });
 
+        // Pengeluaran dan laporan keuangan
+        Route::resource('pengeluaran', Admin\ExpenseController::class)->except('show')->parameters(['pengeluaran' => 'expense']);
+        Route::get('pengeluaran/{expense}/nota', [Admin\ExpenseController::class, 'receipt'])->name('pengeluaran.nota');
+        Route::get('laporan', [Admin\ReportController::class, 'index'])->name('laporan.index');
+        Route::get('laporan/pdf', [Admin\ReportController::class, 'pdf'])->name('laporan.pdf');
+        Route::get('laporan/excel', [Admin\ReportController::class, 'excel'])->name('laporan.excel');
+
         // Pengaturan profil kost
         Route::get('pengaturan', [Admin\SettingsController::class, 'edit'])->name('pengaturan.edit');
         Route::put('pengaturan', [Admin\SettingsController::class, 'update'])->name('pengaturan.update');
