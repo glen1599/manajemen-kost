@@ -18,7 +18,7 @@ class EnsureUserHasRole
         $user = $request->user();
 
         if (! $user || ! $user->hasRole(...$roles)) {
-            abort(Response::HTTP_FORBIDDEN, 'Anda tidak memiliki akses ke halaman ini.');
+            abort(Response::HTTP_FORBIDDEN, 'Anda tidak memiliki akses ke fitur ini.');
         }
 
         return $next($request);

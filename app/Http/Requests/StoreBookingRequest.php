@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Formulir booking publik (tanpa login). Dipakai juga oleh REST API.
+ * Formulir booking publik (tanpa login). Versi REST API: Api\StoreBookingRequest.
  */
 class StoreBookingRequest extends FormRequest
 {
@@ -34,7 +34,7 @@ class StoreBookingRequest extends FormRequest
             'duration_months' => ['required', 'integer', Rule::in(self::DURATIONS)],
             'survey_at' => ['nullable', 'date', 'after:now'],
             'message' => ['nullable', 'string', 'max:1000'],
-            'agreement' => [$this->expectsJson() ? 'nullable' : 'accepted'],
+            'agreement' => ['accepted'],
             // Kolom jebakan untuk bot: manusia tidak melihat dan tidak mengisinya.
             'website' => ['prohibited'],
         ];
