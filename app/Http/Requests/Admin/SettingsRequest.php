@@ -2,10 +2,13 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Http\Requests\Concerns\NormalizesMoney;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SettingsRequest extends FormRequest
 {
+    use NormalizesMoney;
+
     public function authorize(): bool
     {
         return (bool) $this->user()?->isAdmin();
@@ -13,6 +16,9 @@ class SettingsRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $this->normalizeMoney(['denda_nominal', 'denda_maks']);
+        $this->merge(['denda_aktif' => $this->boolean('denda_aktif')]);
+
         // Pemilik sering menempel seluruh kode <iframe> dari Google Maps; ambil URL-nya saja.
         $embed = (string) $this->input('maps_embed');
 
@@ -42,6 +48,12 @@ class SettingsRequest extends FormRequest
             'bank_nama' => ['nullable', 'string', 'max:40'],
             'bank_nomor' => ['nullable', 'string', 'max:30'],
             'bank_atas_nama' => ['nullable', 'string', 'max:60'],
+            'tagihan_hari_sebelum' => ['required', 'integer', 'between:0,28'],
+            'denda_aktif' => ['boolean'],
+            'denda_tipe' => ['required', 'in:tetap,harian'],
+            'denda_nominal' => ['required', 'integer', 'min:0', 'max:10000000'],
+            'denda_toleransi' => ['required', 'integer', 'between:0,30'],
+            'denda_maks' => ['nullable', 'integer', 'min:0', 'max:100000000'],
         ];
     }
 
@@ -61,6 +73,11 @@ class SettingsRequest extends FormRequest
             'bank_nama' => 'nama bank',
             'bank_nomor' => 'nomor rekening',
             'bank_atas_nama' => 'atas nama rekening',
+            'tagihan_hari_sebelum' => 'jarak pembuatan tagihan',
+            'denda_tipe' => 'jenis denda',
+            'denda_nominal' => 'nominal denda',
+            'denda_toleransi' => 'masa toleransi',
+            'denda_maks' => 'denda maksimal',
         ];
     }
 

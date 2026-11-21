@@ -62,6 +62,10 @@ class PublicPagesTest extends TestCase
                 'whatsapp' => '081234567890',
                 'tipe' => 'putri',
                 'maps_embed' => '<iframe src="https://www.google.com/maps/embed?pb=abc" width="600"></iframe>',
+                'tagihan_hari_sebelum' => 7,
+                'denda_tipe' => 'harian',
+                'denda_nominal' => '10.000',
+                'denda_toleransi' => 3,
             ])
             ->assertSessionHasNoErrors();
 
@@ -82,6 +86,10 @@ class PublicPagesTest extends TestCase
             ->put(route('admin.pengaturan.update'), [
                 'nama' => 'Kost', 'tagline' => 'Tagline', 'alamat' => 'Alamat', 'whatsapp' => '081234567890', 'tipe' => 'campur',
                 'maps_embed' => 'https://situs-jahat.test/embed',
+                'tagihan_hari_sebelum' => 7,
+                'denda_tipe' => 'harian',
+                'denda_nominal' => '10.000',
+                'denda_toleransi' => 3,
             ])
             ->assertSessionHasErrors('maps_embed');
     }

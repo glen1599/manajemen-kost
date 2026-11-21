@@ -46,6 +46,31 @@
             </div>
         </section>
 
+        <section class="panel space-y-5 p-5 sm:p-8" x-data="{ aktif: @js((bool) old('denda_aktif', $settings['denda_aktif'])), tipe: @js(old('denda_tipe', $settings['denda_tipe'])) }">
+            <h2 class="text-lg font-bold">Tagihan dan denda</h2>
+            <x-input name="tagihan_hari_sebelum" label="Buat tagihan berapa hari sebelum jatuh tempo" type="number" min="0" max="28"
+                     :value="$settings['tagihan_hari_sebelum']" help="Tagihan dibuat otomatis setiap malam oleh sistem." />
+
+            <label class="flex items-center gap-3 text-sm font-semibold">
+                <input type="hidden" name="denda_aktif" value="0">
+                <input type="checkbox" name="denda_aktif" value="1" x-model="aktif" class="size-4 accent-primary">
+                Kenakan denda keterlambatan
+            </label>
+
+            <div x-show="aktif" x-cloak class="grid gap-5 sm:grid-cols-2">
+                <x-select name="denda_tipe" label="Jenis denda" :value="$settings['denda_tipe']" x-model="tipe"
+                          :options="['harian' => 'Per hari keterlambatan', 'tetap' => 'Sekali, nominal tetap']" />
+                <x-input name="denda_nominal" label="Nominal" prefix="Rp" inputmode="numeric" class="num"
+                         :value="\App\Support\Rupiah::input((int) $settings['denda_nominal'])" />
+                <x-input name="denda_toleransi" label="Masa toleransi (hari)" type="number" min="0" max="30" :value="$settings['denda_toleransi']"
+                         help="Denda baru dihitung setelah lewat sekian hari dari jatuh tempo." />
+                <div x-show="tipe === 'harian'">
+                    <x-input name="denda_maks" label="Denda maksimal" prefix="Rp" inputmode="numeric" class="num"
+                             :value="\App\Support\Rupiah::input((int) $settings['denda_maks'])" help="Isi 0 bila tanpa batas." />
+                </div>
+            </div>
+        </section>
+
         <div class="flex gap-3">
             <button type="submit" class="btn btn-primary">Simpan pengaturan</button>
         </div>
