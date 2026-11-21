@@ -41,7 +41,8 @@ class SettingsRequest extends FormRequest
             'alamat' => ['required', 'string', 'max:255'],
             'whatsapp' => ['required', 'string', 'max:20', $phone],
             'tipe' => ['required', 'in:putra,putri,campur'],
-            'maps_embed' => ['nullable', 'url:https', 'starts_with:https://www.google.com/maps/embed', 'max:2000'],
+            // Hanya peta Google: kode "Sematkan peta" (/maps/embed) atau tautan ?output=embed.
+            'maps_embed' => ['nullable', 'url:https', 'max:2000', 'regex:#^https://(www\.google\.com/maps/embed|(maps|www)\.google\.com/maps\?.*output=embed)#'],
             'maps_link' => ['nullable', 'url:https', 'max:500'],
             'aturan' => ['nullable', 'string', 'max:3000'],
             'jam_survei' => ['nullable', 'string', 'max:120'],
@@ -88,7 +89,7 @@ class SettingsRequest extends FormRequest
     {
         return [
             'whatsapp.regex' => 'Nomor WhatsApp harus nomor Indonesia, misalnya 081234567890.',
-            'maps_embed.starts_with' => 'Tempel kode atau URL dari menu Bagikan → Sematkan peta di Google Maps.',
+            'maps_embed.regex' => 'Tempel kode atau URL dari menu Bagikan → Sematkan peta di Google Maps.',
         ];
     }
 }

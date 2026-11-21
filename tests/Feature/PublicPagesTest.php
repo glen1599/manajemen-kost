@@ -80,6 +80,17 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('data contoh');
     }
 
+    public function test_embed_peta_tanpa_api_key_diterima(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->put(route('admin.pengaturan.update'), [
+                'nama' => 'Kost', 'tagline' => 'Tagline', 'alamat' => 'Alamat', 'whatsapp' => '081234567890', 'tipe' => 'campur',
+                'maps_embed' => 'https://maps.google.com/maps?q=Jl.%20Badak%20XVII&output=embed',
+                'tagihan_hari_sebelum' => 7, 'denda_tipe' => 'harian', 'denda_nominal' => '10.000', 'denda_toleransi' => 3,
+            ])
+            ->assertSessionHasNoErrors();
+    }
+
     public function test_embed_peta_hanya_dari_google_maps(): void
     {
         $this->actingAs(User::factory()->admin()->create())
