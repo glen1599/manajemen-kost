@@ -7,6 +7,7 @@ use App\Enums\InvoiceStatus;
 use App\Enums\RoomStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\Complaint;
 use App\Models\Contract;
 use App\Models\Invoice;
 use App\Models\Room;
@@ -43,6 +44,7 @@ class DashboardController extends Controller
             'arrearsTotal' => (int) Invoice::query()->overdue()->sum('total'),
             'arrearsCount' => Invoice::query()->overdue()->count(),
             'newBookings' => Booking::query()->where('status', BookingStatus::Baru)->count(),
+            'openComplaints' => Complaint::query()->open()->count(),
             'actionInvoices' => $actionInvoices,
             'endingSoon' => Contract::query()
                 ->active()

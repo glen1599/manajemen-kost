@@ -19,7 +19,7 @@
     </div>
 
     {{-- Angka utama: satu baris bersekat --}}
-    <section class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line xl:grid-cols-5" aria-label="Ringkasan">
+    <section class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-3" aria-label="Ringkasan">
         <div class="bg-white px-5 py-4">
             <p class="text-sm text-ink-soft">Kamar terisi</p>
             <p class="num mt-1 text-xl font-extrabold">{{ $occupied }} / {{ $rooms->count() }} <span class="text-sm font-semibold text-ink-soft">· {{ $occupancy }}%</span></p>
@@ -40,11 +40,16 @@
             <p @class(['num mt-1 text-xl font-extrabold', 'text-warn' => $newBookings > 0])>{{ $newBookings }}</p>
             <p class="mt-0.5 text-xs text-ink-soft">menunggu ditanggapi</p>
         </a>
-        <a href="{{ route('admin.tagihan.index', ['status' => 'verifikasi']) }}" class="col-span-2 bg-white px-5 py-4 hover:bg-mist/60 xl:col-span-1">
+        <a href="{{ route('admin.tagihan.index', ['status' => 'verifikasi']) }}" class="bg-white px-5 py-4 hover:bg-mist/60">
             <p class="text-sm text-ink-soft">Bukti bayar</p>
             @php($pending = $actionInvoices->where('status', InvoiceStatus::MenungguVerifikasi)->count())
             <p @class(['num mt-1 text-xl font-extrabold', 'text-warn' => $pending > 0])>{{ $pending }}</p>
             <p class="mt-0.5 text-xs text-ink-soft">perlu diverifikasi</p>
+        </a>
+        <a href="{{ route('admin.keluhan.index') }}" class="bg-white px-5 py-4 hover:bg-mist/60">
+            <p class="text-sm text-ink-soft">Keluhan terbuka</p>
+            <p @class(['num mt-1 text-xl font-extrabold', 'text-danger' => $openComplaints > 0])>{{ $openComplaints }}</p>
+            <p class="mt-0.5 text-xs text-ink-soft">belum selesai ditangani</p>
         </a>
     </section>
 

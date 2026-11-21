@@ -62,6 +62,14 @@ class Tenant extends Model
         return $this->hasOne(Contract::class)->where('status', ContractStatus::Aktif);
     }
 
+    /**
+     * @return HasMany<Complaint, $this>
+     */
+    public function complaints(): HasMany
+    {
+        return $this->hasMany(Complaint::class)->latest();
+    }
+
     #[Scope]
     protected function withoutActiveContract(Builder $query): void
     {
