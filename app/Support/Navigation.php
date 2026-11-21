@@ -39,7 +39,7 @@ class Navigation
             ['label' => 'Beranda', 'route' => 'penyewa.beranda', 'icon' => 'house', 'active' => 'penyewa.beranda'],
             ['label' => 'Tagihan', 'route' => 'penyewa.tagihan.index', 'icon' => 'receipt', 'active' => 'penyewa.tagihan.*'],
             ['label' => 'Keluhan', 'route' => 'penyewa.keluhan.index', 'icon' => 'wrench', 'active' => 'penyewa.keluhan.*'],
-            ['label' => 'Akun', 'route' => 'penyewa.akun.edit', 'icon' => 'user', 'active' => 'penyewa.akun.*'],
+            ['label' => 'Akun', 'route' => 'akun.edit', 'icon' => 'user', 'active' => 'akun.*'],
         ]);
     }
 

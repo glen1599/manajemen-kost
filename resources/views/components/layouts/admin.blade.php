@@ -46,13 +46,13 @@
         </nav>
 
         <div class="border-t border-line p-3">
-            <div class="flex items-center gap-3 px-2 py-2">
+            <a href="{{ route('akun.edit') }}" @class(['flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-mist', 'bg-mist' => request()->routeIs('akun.*')]) title="Akun saya">
                 <span class="grid size-9 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary">{{ auth()->user()->initials() }}</span>
                 <div class="min-w-0 text-sm">
                     <p class="truncate font-semibold">{{ auth()->user()->name }}</p>
-                    <p class="text-ink-soft">{{ auth()->user()->role->label() }}</p>
+                    <p class="text-ink-soft">{{ auth()->user()->role->label() }} · Akun</p>
                 </div>
-            </div>
+            </a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="btn btn-ghost btn-sm mt-1 w-full justify-start">

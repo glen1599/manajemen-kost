@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
+use App\Models\Announcement;
 use App\Models\Invoice;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -26,6 +27,8 @@ class HomeController extends Controller
             'tenant' => $tenant,
             'contract' => $tenant?->activeContract,
             'nextInvoice' => $nextInvoice,
+            'announcements' => Announcement::query()->visible()->limit(2)->get(),
+            'openComplaints' => $tenant ? $tenant->complaints()->open()->limit(3)->get() : collect(),
         ]);
     }
 }

@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\ComplaintPhotoController;
 use App\Http\Controllers\PaymentDocumentController;
 use App\Http\Controllers\Public;
 use App\Http\Controllers\Tenant;
@@ -102,6 +104,12 @@ Route::prefix('admin')
         Route::get('laporan/pdf', [Admin\ReportController::class, 'pdf'])->name('laporan.pdf');
         Route::get('laporan/excel', [Admin\ReportController::class, 'excel'])->name('laporan.excel');
 
+        // Keluhan dan pengumuman
+        Route::get('keluhan', [Admin\ComplaintController::class, 'index'])->name('keluhan.index');
+        Route::get('keluhan/{complaint}', [Admin\ComplaintController::class, 'show'])->name('keluhan.show');
+        Route::patch('keluhan/{complaint}', [Admin\ComplaintController::class, 'update'])->name('keluhan.update');
+        Route::resource('pengumuman', Admin\AnnouncementController::class)->except('show')->parameters(['pengumuman' => 'announcement']);
+
         // Pengaturan profil kost
         Route::get('pengaturan', [Admin\SettingsController::class, 'edit'])->name('pengaturan.edit');
         Route::put('pengaturan', [Admin\SettingsController::class, 'update'])->name('pengaturan.update');
@@ -121,6 +129,13 @@ Route::prefix('penyewa')
         Route::get('tagihan', [Tenant\InvoiceController::class, 'index'])->name('tagihan.index');
         Route::get('tagihan/{invoice}', [Tenant\InvoiceController::class, 'show'])->name('tagihan.show');
         Route::post('tagihan/{invoice}/bayar', [Tenant\InvoiceController::class, 'pay'])->name('tagihan.bayar');
+
+        Route::get('kontrak', Tenant\ContractController::class)->name('kontrak');
+        Route::get('pengumuman', Tenant\AnnouncementController::class)->name('pengumuman');
+        Route::get('keluhan', [Tenant\ComplaintController::class, 'index'])->name('keluhan.index');
+        Route::get('keluhan/baru', [Tenant\ComplaintController::class, 'create'])->name('keluhan.create');
+        Route::post('keluhan', [Tenant\ComplaintController::class, 'store'])->name('keluhan.store');
+        Route::get('keluhan/{complaint}', [Tenant\ComplaintController::class, 'show'])->name('keluhan.show');
     });
 
 /*
@@ -131,4 +146,10 @@ Route::prefix('penyewa')
 Route::middleware('auth')->group(function () {
     Route::get('dokumen/bukti-bayar/{payment}', [PaymentDocumentController::class, 'proof'])->name('dokumen.bukti');
     Route::get('dokumen/kuitansi/{invoice}', [PaymentDocumentController::class, 'receipt'])->name('dokumen.kuitansi');
+    Route::get('dokumen/foto-keluhan/{complaint}', ComplaintPhotoController::class)->name('dokumen.foto-keluhan');
+
+    // Akun milik sendiri (admin dan penyewa)
+    Route::get('akun', [AccountController::class, 'edit'])->name('akun.edit');
+    Route::put('akun', [AccountController::class, 'update'])->name('akun.update');
+    Route::put('akun/kata-sandi', [AccountController::class, 'updatePassword'])->name('akun.kata-sandi');
 });
