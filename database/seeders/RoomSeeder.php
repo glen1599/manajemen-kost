@@ -7,63 +7,42 @@ use App\Models\Room;
 use Illuminate\Database\Seeder;
 
 /**
- * 8 kamar (8 pintu). DATA CONTOH: ukuran dan harga perlu diganti dengan data asli.
+ * 8 kamar (8 pintu). DATA CONTOH: harga sekitar Rp1,5 juta sesuai arahan pemilik;
+ * ukuran dan fasilitas perlu dicocokkan dengan kondisi asli.
  */
 class RoomSeeder extends Seeder
 {
     public function run(): void
     {
-        $standard = ['Kasur & bantal', 'Lemari pakaian', 'Meja & kursi belajar'];
+        // Gambaran kost sekitar Rp1,5 juta di Palangka Raya: AC, kamar mandi dalam, perabot lengkap.
+        $facilities = ['Kasur & bantal', 'Lemari pakaian', 'Meja & kursi belajar', 'Kamar mandi dalam', 'AC'];
 
-        $types = [
-            'ekonomi' => [
-                'size' => '3 × 3 m',
-                'price' => 700_000,
-                'facilities' => [...$standard, 'Kipas angin'],
-                'description' => 'Kamar ringkas dengan kamar mandi luar yang dipakai bersama dua kamar lain. Cocok untuk pelajar yang ingin hemat.',
-            ],
-            'standar' => [
-                'size' => '3 × 4 m',
-                'price' => 800_000,
-                'facilities' => [...$standard, 'Kamar mandi dalam', 'Kipas angin'],
-                'description' => 'Kamar mandi dalam, jendela besar, dan cukup ruang untuk meja kerja.',
-            ],
-            'ac' => [
-                'size' => '3 × 4 m',
-                'price' => 950_000,
-                'facilities' => [...$standard, 'Kamar mandi dalam', 'AC'],
-                'description' => 'Kamar ber-AC dengan kamar mandi dalam di lantai atas yang lebih tenang.',
-            ],
+        $descriptions = [
+            1 => 'Kamar lantai bawah, ber-AC dengan kamar mandi dalam. Sudah termasuk kasur, lemari, serta meja dan kursi belajar.',
+            2 => 'Kamar lantai atas, ber-AC dengan kamar mandi dalam. Sudah termasuk kasur, lemari, serta meja dan kursi belajar.',
         ];
 
-        $layout = [
-            1 => ['floor' => 1, 'type' => 'standar'],
-            2 => ['floor' => 1, 'type' => 'standar'],
-            3 => ['floor' => 1, 'type' => 'ekonomi'],
-            4 => ['floor' => 1, 'type' => 'ekonomi'],
-            5 => ['floor' => 2, 'type' => 'standar'],
-            6 => ['floor' => 2, 'type' => 'standar'],
-            7 => ['floor' => 2, 'type' => 'ac'],
-            8 => ['floor' => 2, 'type' => 'ac'],
-        ];
+        $layout = [];
+        foreach (range(1, 8) as $number) {
+            $floor = $number <= 4 ? 1 : 2;
+            $layout[$number] = ['floor' => $floor, 'description' => $descriptions[$floor]];
+        }
 
         $facilityIds = Facility::query()->forRooms()->pluck('id', 'name');
 
         foreach ($layout as $number => $spec) {
-            $type = $types[$spec['type']];
-
             $room = Room::updateOrCreate(
                 ['code' => sprintf('K%02d', $number)],
                 [
                     'name' => "Kamar {$number}",
                     'floor' => $spec['floor'],
-                    'size' => $type['size'],
-                    'monthly_price' => $type['price'],
-                    'description' => $type['description'],
+                    'size' => '3 × 4 m',
+                    'monthly_price' => 1_500_000,
+                    'description' => $spec['description'],
                 ],
             );
 
-            $room->facilities()->sync($facilityIds->only($type['facilities'])->values());
+            $room->facilities()->sync($facilityIds->only($facilities)->values());
         }
     }
 }

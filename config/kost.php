@@ -14,8 +14,8 @@
 return [
     'defaults' => [
         'nama' => 'Kost Contoh',
-        'tagline' => 'Kamar bersih dan tenang, dekat pusat kota',
-        'deskripsi' => 'Kost 8 kamar dengan lingkungan yang tenang. Cocok untuk mahasiswa dan pekerja. Pemilik tinggal di dekat lokasi sehingga mudah dihubungi.',
+        'tagline' => 'Kamar ber-AC dengan kamar mandi dalam di Palangka Raya',
+        'deskripsi' => 'Kost 8 kamar di Jl. Badak XVII dengan lingkungan yang tenang. Semua kamar ber-AC dan punya kamar mandi dalam. Cocok untuk mahasiswa dan pekerja.',
         'alamat' => 'Jl. Badak XVII, Palangka Raya, Kalimantan Tengah',
         'whatsapp' => '080000000000',
         'tipe' => 'campur',

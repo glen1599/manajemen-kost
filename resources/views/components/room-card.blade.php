@@ -2,7 +2,7 @@
 
 <a href="{{ route('kamar.show', $room) }}" {{ $attributes->class('group block') }}>
     <div class="relative overflow-hidden rounded-2xl">
-        <x-room-photo :photo="$room->coverPhoto" :alt="'Foto '.$room->name" class="aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.02]" />
+        <x-room-photo :photo="$room->coverPhoto" :alt="'Foto '.$room->name" :variant="$room->id" caption="Ilustrasi" class="aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.02]" />
         <x-badge :color="$room->status->color()" class="absolute top-3 left-3 bg-white! shadow-soft">{{ $room->status->label() }}</x-badge>
     </div>
     <div class="mt-3 flex items-start justify-between gap-3">

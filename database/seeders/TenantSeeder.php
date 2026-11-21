@@ -69,7 +69,7 @@ class TenantSeeder extends Seeder
         $old = $contracts->create($former, Room::where('code', 'K03')->firstOrFail(), [
             'start_date' => '2025-09-01',
             'duration_months' => 12,
-            'monthly_rent' => 650_000,
+            'monthly_rent' => 1_400_000,
             'deposit' => 500_000,
         ]);
 

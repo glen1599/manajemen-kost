@@ -45,7 +45,7 @@
         <div class="grid h-[300px] grid-cols-[2fr_1fr] grid-rows-2 gap-2 sm:h-[420px] sm:gap-3">
             @foreach (range(0, 2) as $index)
                 @php($photo = $heroPhotos->get($index))
-                <x-room-photo :photo="$photo" :eager="$index === 0"
+                <x-room-photo :photo="$photo" :eager="$index === 0" :variant="$index" :caption="$index === 0 ? 'Ilustrasi · foto asli menyusul' : 'Ilustrasi'"
                               :alt="$photo ? 'Foto '.$photo->room->name : 'Foto kamar menyusul'"
                               :class="'h-full w-full rounded-2xl'.($index === 0 ? ' row-span-2' : '')" />
             @endforeach
