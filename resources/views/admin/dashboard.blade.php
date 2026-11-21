@@ -67,7 +67,7 @@
 
     <div class="mt-6 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         {{-- Tagihan yang perlu ditindaklanjuti --}}
-        <section class="panel">
+        <section class="panel min-w-0">
             <div class="flex items-baseline justify-between gap-2 border-b border-line px-5 py-4">
                 <h2 class="font-bold">Tagihan perlu ditindaklanjuti</h2>
                 <a href="{{ route('admin.tagihan.index') }}" class="text-sm font-semibold text-primary">Semua tagihan</a>
@@ -104,7 +104,7 @@
             @endif
         </section>
 
-        <div class="space-y-6">
+        <div class="min-w-0 space-y-6">
             <section class="panel p-5">
                 <div class="flex items-baseline justify-between gap-2">
                     <h2 class="font-bold">6 bulan terakhir</h2>

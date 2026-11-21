@@ -64,7 +64,7 @@
     </section>
 
     <div class="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <section class="panel p-5">
+        <section class="panel min-w-0 p-5">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="font-bold">Pemasukan dan pengeluaran</h2>
                 <p class="text-sm text-ink-soft">{{ $series[0]['month']->translatedFormat('M Y') }} – {{ end($series)['month']->translatedFormat('M Y') }}</p>
@@ -74,7 +74,7 @@
             </div>
         </section>
 
-        <section class="panel p-5">
+        <section class="panel min-w-0 p-5">
             <h2 class="font-bold">Tingkat hunian</h2>
             <p class="text-sm text-ink-soft">Persentase kamar yang disewa tiap bulan</p>
             <div class="mt-4 h-56">

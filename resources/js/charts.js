@@ -13,6 +13,9 @@ import {
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip, Legend);
 
+const fontFamily = "'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif";
+Chart.defaults.font.family = fontFamily;
+
 /*
  * Grafik dibuat dari elemen <canvas data-chart="..."> berisi JSON:
  *   { "type": "money" | "percent", "labels": [...], "series": [{ "name", "color", "values": [...] }] }
@@ -73,7 +76,7 @@ function buildChart(canvas) {
                     display: spec.series.length > 1,
                     position: 'top',
                     align: 'start',
-                    labels: { color: inkSoft, boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 2, font: { family: 'Plus Jakarta Sans Variable', size: 12 } },
+                    labels: { color: inkSoft, boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 2, font: { family: fontFamily, size: 12 } },
                 },
                 tooltip: {
                     backgroundColor: '#ffffff',
@@ -84,8 +87,8 @@ function buildChart(canvas) {
                     padding: 10,
                     boxPadding: 4,
                     usePointStyle: true,
-                    titleFont: { family: 'Plus Jakarta Sans Variable', weight: '700' },
-                    bodyFont: { family: 'Plus Jakarta Sans Variable' },
+                    titleFont: { family: fontFamily, weight: '700' },
+                    bodyFont: { family: fontFamily },
                     callbacks: { label: (context) => ` ${context.dataset.label}: ${format(context.raw)}` },
                 },
             },
@@ -93,7 +96,7 @@ function buildChart(canvas) {
                 x: {
                     grid: { display: false },
                     border: { color: '#e3e8e5' },
-                    ticks: { color: inkSoft, font: { family: 'Plus Jakarta Sans Variable', size: 11 } },
+                    ticks: { color: inkSoft, font: { family: fontFamily, size: 11 } },
                 },
                 y: {
                     beginAtZero: true,
@@ -103,7 +106,7 @@ function buildChart(canvas) {
                     ticks: {
                         color: inkSoft,
                         maxTicksLimit: 5,
-                        font: { family: 'Plus Jakarta Sans Variable', size: 11 },
+                        font: { family: fontFamily, size: 11 },
                         callback: (value) => (isMoney ? compactRupiah(value) : value + '%'),
                     },
                 },
@@ -112,4 +115,5 @@ function buildChart(canvas) {
     });
 }
 
-document.querySelectorAll('canvas[data-chart]').forEach(buildChart);
+// Tunggu font selesai dimuat agar teks grafik tidak memakai huruf cadangan.
+document.fonts.ready.then(() => document.querySelectorAll('canvas[data-chart]').forEach(buildChart));
