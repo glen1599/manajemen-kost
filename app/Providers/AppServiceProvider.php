@@ -32,6 +32,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('booking', fn (Request $request) => Limit::perHour(5)->by($request->ip()));
         RateLimiter::for('booking-check', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
+        // REST API: batas umum per pengguna/IP, dan batas ketat untuk percobaan login.
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('api-login', fn (Request $request) => Limit::perMinute(5)->by(strtolower((string) $request->input('email')).'|'.$request->ip()));
+
         // Saat pengembangan: tangkap query N+1 dan kolom yang diam-diam tidak tersimpan.
         Model::preventLazyLoading(! $this->app->isProduction());
         Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());

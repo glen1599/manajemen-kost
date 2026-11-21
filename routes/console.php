@@ -21,3 +21,6 @@ Schedule::command('tagihan:buat')
     ->dailyAt('00:20')
     ->withoutOverlapping()
     ->onOneServer();
+
+// Hapus token API Sanctum yang sudah kedaluwarsa lebih dari sehari.
+Schedule::command('sanctum:prune-expired --hours=24')->daily();
