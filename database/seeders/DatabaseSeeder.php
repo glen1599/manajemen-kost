@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             TenantSeeder::class,
             BookingSeeder::class,
             InvoiceSeeder::class,
+            ExpenseSeeder::class,
         ]);
     }
 }
