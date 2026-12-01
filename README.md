@@ -1,5 +1,7 @@
 # Manajemen Kost
 
+[![Tests](https://github.com/glen1599/manajemen-kost/actions/workflows/tests.yml/badge.svg)](https://github.com/glen1599/manajemen-kost/actions/workflows/tests.yml)
+
 Aplikasi web untuk mengelola kost 8 kamar: promosi kamar dan booking online, data penyewa dan kontrak, tagihan bulanan otomatis, verifikasi pembayaran, catatan keuangan, keluhan penghuni, serta REST API untuk aplikasi mobile.
 
 Dibangun dengan **Laravel 13, MySQL, Blade + Tailwind CSS + Alpine.js**, dan **Laravel Sanctum**. Seluruh antarmuka berbahasa Indonesia dan nyaman dipakai di HP.
@@ -258,7 +260,7 @@ Catatan desain:
 
 ## Instalasi
 
-Kebutuhan: PHP 8.3 atau lebih baru (dengan ekstensi `pdo_mysql`, `gd`, `zip`, `intl`, `mbstring`, `bcmath`), Composer, Node.js 20+, MySQL 8 (misalnya lewat DBngin, XAMPP, atau Laragon).
+Kebutuhan: PHP 8.4 atau lebih baru (dengan ekstensi `pdo_mysql`, `gd`, `zip`, `intl`, `mbstring`, `bcmath`), Composer, Node.js 20+, MySQL 8 (misalnya lewat DBngin, XAMPP, atau Laragon).
 
 ```bash
 git clone <url-repo> manajemen-kost
@@ -466,7 +468,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/keluhan \
 php artisan test
 ```
 
-Test memakai SQLite di memori. `phpunit.xml` memaksa database `:memory:`, jadi data MySQL tidak tersentuh.
+Test memakai SQLite di memori. `phpunit.xml` memaksa database `:memory:`, jadi data MySQL tidak tersentuh. GitHub Actions menjalankan seluruh test, cek gaya kode (Pint), dan build aset di PHP 8.4 dan 8.5 setiap ada push ke `main` dan setiap pull request.
 
 Screenshot di README dibuat ulang dengan perintah di bawah. Butuh Node.js 22+ dan Chrome, Brave, atau Edge; tanpa paket tambahan.
 
@@ -480,7 +482,7 @@ Pilihan sesuai anggaran. Harga dan paket penyedia sering berubah, jadi cek keten
 
 | Pilihan | Cocok untuk | Catatan |
 |---|---|---|
-| **Shared hosting dengan cPanel** (penyedia lokal) | Dipakai sungguhan oleh pemilik kost dengan biaya rendah | Pastikan PHP 8.3+, MySQL, akses SSH, Composer, dan **cron job** tersedia. Arahkan *document root* ke folder `public/` |
+| **Shared hosting dengan cPanel** (penyedia lokal) | Dipakai sungguhan oleh pemilik kost dengan biaya rendah | Pastikan PHP 8.4+, MySQL, akses SSH, Composer, dan **cron job** tersedia. Arahkan *document root* ke folder `public/` |
 | **VPS kecil** (1 GB RAM cukup) | Kontrol penuh dan performa lebih stabil | Nginx + PHP-FPM + MySQL. Bisa diatur manual atau dengan panel/alat deploy Laravel |
 | **Laravel Cloud** | Deploy cepat dari GitHub tanpa mengurus server | Layanan resmi Laravel; cek paket dan kuota terbaru |
 | **Platform PaaS** (misalnya Railway atau Render) | Demo portofolio | Biasanya butuh MySQL terpisah dan penyimpanan file permanen; cek ketentuan paket gratisnya |
