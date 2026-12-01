@@ -34,7 +34,7 @@ class BookingSeeder extends Seeder
             'survey_at' => now()->subDays(2)->setTime(10, 0),
             'message' => 'Saya kuliah di dekat sini, ingin masuk awal bulan depan.',
         ]);
-        $bookings->accept($accepted, $admin, 300_000, today()->addDays(3), 'Sudah survei, cocok dengan kamar 5.');
+        $bookings->accept($accepted, $admin, 500_000, today()->addDays(3), 'Sudah survei, cocok dengan kamar 5.');
 
         $bookings->submit([
             'room_id' => $room('K03'),

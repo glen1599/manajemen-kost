@@ -14,13 +14,14 @@
 return [
     'defaults' => [
         'nama' => 'Kost Contoh',
-        'tagline' => 'Kamar bersih dan tenang, dekat pusat kota',
-        'deskripsi' => 'Kost 8 kamar dengan lingkungan yang tenang. Cocok untuk mahasiswa dan pekerja. Pemilik tinggal di dekat lokasi sehingga mudah dihubungi.',
-        'alamat' => 'Jl. Contoh No. 1, Kasongan, Katingan',
+        'tagline' => 'Kamar ber-AC dengan kamar mandi dalam di Palangka Raya',
+        'deskripsi' => 'Kost 8 kamar di Jl. Badak XVII dengan lingkungan yang tenang. Semua kamar ber-AC dan punya kamar mandi dalam. Cocok untuk mahasiswa dan pekerja.',
+        'alamat' => 'Jl. Badak XVII, Palangka Raya, Kalimantan Tengah',
         'whatsapp' => '080000000000',
         'tipe' => 'campur',
-        'maps_embed' => '',
-        'maps_link' => '',
+        // Peta tanpa API key; titik pastinya bisa diganti pemilik di halaman Pengaturan.
+        'maps_embed' => 'https://maps.google.com/maps?q=Jl.%20Badak%20XVII%2C%20Palangka%20Raya&z=16&output=embed',
+        'maps_link' => 'https://www.google.com/maps/search/?api=1&query=Jl.%20Badak%20XVII%2C%20Palangka%20Raya',
         'aturan' => "Jam tamu sampai pukul 21.00\nTamu lawan jenis dilarang masuk kamar\nDilarang membawa hewan peliharaan\nJaga kebersihan dapur dan kamar mandi bersama\nPembayaran sewa paling lambat pada tanggal jatuh tempo",
         'jam_survei' => 'Setiap hari, 08.00–17.00',
         'bank_nama' => 'Bank Contoh',

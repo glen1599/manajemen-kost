@@ -13,7 +13,7 @@
             {{-- Galeri --}}
             <div x-data="{ active: 0 }">
                 @if ($room->photos->isEmpty())
-                    <x-room-photo :alt="'Foto '.$room->name" class="aspect-[4/3] w-full rounded-2xl" />
+                    <x-room-photo :alt="'Foto '.$room->name" :variant="$room->id" class="aspect-[4/3] w-full rounded-2xl" />
                 @else
                     <div class="relative overflow-hidden rounded-2xl bg-mist">
                         @foreach ($room->photos as $photo)
